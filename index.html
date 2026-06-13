@@ -1,709 +1,355 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Ayham Ksouri — Full-Stack Developer</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-<style>
-  :root {
-    --bg: #0A0A0F;
-    --bg2: #0F0F1A;
-    --card: #13131F;
-    --card-hover: #1A1A2E;
-    --cyan: #00D4FF;
-    --violet: #7B2FFF;
-    --cyan-dim: rgba(0,212,255,0.12);
-    --violet-dim: rgba(123,47,255,0.12);
-    --text: #F0F0FF;
-    --text-muted: #8888A8;
-    --border: rgba(255,255,255,0.06);
-    --border-glow: rgba(0,212,255,0.2);
-  }
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Inter', sans-serif;
-    font-size: 16px;
-    line-height: 1.6;
-    overflow-x: hidden;
-  }
-
-  /* ── NAV ── */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 0 48px;
-    height: 64px;
-    background: rgba(10,10,15,0.82);
-    backdrop-filter: blur(16px);
-    border-bottom: 1px solid var(--border);
-  }
-  .nav-logo {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 14px;
-    color: var(--cyan);
-    letter-spacing: 0.05em;
-  }
-  .nav-links { display: flex; gap: 32px; align-items: center; }
-  .nav-links a {
-    font-size: 13px; font-weight: 500; letter-spacing: 0.04em;
-    color: var(--text-muted); text-decoration: none;
-    transition: color 0.2s;
-  }
-  .nav-links a:hover { color: var(--text); }
-  .lang-toggle {
-    display: flex; gap: 4px;
-    background: var(--card); border-radius: 6px; padding: 3px;
-    border: 1px solid var(--border);
-  }
-  .lang-btn {
-    padding: 4px 10px; border-radius: 4px; border: none;
-    font-size: 11px; font-weight: 600; letter-spacing: 0.06em;
-    cursor: pointer; transition: all 0.2s;
-    background: transparent; color: var(--text-muted);
-  }
-  .lang-btn.active { background: var(--cyan); color: #000; }
-
-  /* ── HERO ── */
-  #hero {
-    min-height: 100vh;
-    display: flex; flex-direction: column; justify-content: center;
-    padding: 120px 48px 80px;
-    position: relative; overflow: hidden;
-  }
-  .hero-bg-glow {
-    position: absolute; pointer-events: none;
-    border-radius: 50%; filter: blur(120px); opacity: 0.18;
-  }
-  .glow-cyan { width: 600px; height: 600px; background: var(--cyan); top: -100px; right: -100px; }
-  .glow-violet { width: 500px; height: 500px; background: var(--violet); bottom: -50px; left: -50px; }
-  .hero-eyebrow {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 13px; color: var(--cyan); letter-spacing: 0.12em;
-    margin-bottom: 24px; display: flex; align-items: center; gap: 12px;
-  }
-  .hero-eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--cyan); }
-  .hero-title {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(42px, 7vw, 88px);
-    font-weight: 700; line-height: 1.05; letter-spacing: -0.03em;
-    margin-bottom: 8px;
-  }
-  .hero-title .name-highlight {
-    background: linear-gradient(135deg, var(--cyan) 0%, var(--violet) 100%);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  .terminal-line {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: clamp(16px, 2.5vw, 26px);
-    color: var(--text-muted);
-    margin-bottom: 40px;
-    min-height: 1.5em;
-  }
-  .cursor {
-    display: inline-block; width: 2px; height: 1em;
-    background: var(--cyan); margin-left: 2px;
-    animation: blink 1s step-end infinite; vertical-align: middle;
-  }
-  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
-  .hero-desc {
-    max-width: 540px; font-size: 16px; color: var(--text-muted);
-    line-height: 1.8; margin-bottom: 48px;
-  }
-  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
-  .btn-primary {
-    padding: 14px 32px; border-radius: 8px; border: none;
-    background: linear-gradient(135deg, var(--cyan), var(--violet));
-    color: #fff; font-weight: 600; font-size: 14px;
-    cursor: pointer; text-decoration: none; display: inline-block;
-    transition: opacity 0.2s, transform 0.2s;
-    letter-spacing: 0.04em;
-  }
-  .btn-primary:hover { opacity: 0.88; transform: translateY(-2px); }
-  .btn-ghost {
-    padding: 13px 32px; border-radius: 8px;
-    border: 1px solid var(--border-glow);
-    color: var(--cyan); background: var(--cyan-dim);
-    font-weight: 600; font-size: 14px; text-decoration: none;
-    cursor: pointer; display: inline-block;
-    transition: background 0.2s, transform 0.2s;
-    letter-spacing: 0.04em;
-  }
-  .btn-ghost:hover { background: rgba(0,212,255,0.18); transform: translateY(-2px); }
-  .hero-stats {
-    display: flex; gap: 48px; margin-top: 72px;
-    padding-top: 40px; border-top: 1px solid var(--border);
-    flex-wrap: wrap;
-  }
-  .stat-num {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 36px; font-weight: 700; color: var(--cyan);
-    line-height: 1;
-  }
-  .stat-label { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
-
-  /* ── SECTIONS ── */
-  section { padding: 100px 48px; }
-  .section-eyebrow {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px; color: var(--cyan); letter-spacing: 0.14em;
-    margin-bottom: 12px; text-transform: uppercase;
-  }
-  .section-title {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(28px, 4vw, 44px); font-weight: 700;
-    line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 56px;
-  }
-  .section-title span { color: var(--cyan); }
-
-  /* ── SKILLS ── */
-  .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 16px;
-  }
-  .skill-card {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 12px; padding: 24px;
-    transition: border-color 0.3s, background 0.3s, transform 0.2s;
-  }
-  .skill-card:hover {
-    border-color: var(--border-glow);
-    background: var(--card-hover);
-    transform: translateY(-4px);
-  }
-  .skill-icon { font-size: 28px; margin-bottom: 12px; }
-  .skill-name {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 15px; font-weight: 600; margin-bottom: 6px;
-  }
-  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  .tag {
-    font-size: 11px; padding: 3px 8px; border-radius: 4px;
-    font-family: 'JetBrains Mono', monospace; letter-spacing: 0.04em;
-    background: var(--cyan-dim); color: var(--cyan); border: 1px solid rgba(0,212,255,0.15);
-  }
-  .tag.violet { background: var(--violet-dim); color: #B57BFF; border-color: rgba(123,47,255,0.2); }
-
-  /* ── PROJECTS ── */
-  .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 20px;
-  }
-  .project-card {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 14px; padding: 28px;
-    transition: border-color 0.3s, background 0.3s, transform 0.2s;
-    display: flex; flex-direction: column;
-  }
-  .project-card:hover {
-    border-color: var(--border-glow);
-    background: var(--card-hover);
-    transform: translateY(-4px);
-  }
-  .project-card.featured {
-    grid-column: span 2;
-    border-color: rgba(123,47,255,0.3);
-    background: linear-gradient(135deg, rgba(123,47,255,0.06), rgba(0,212,255,0.04));
-  }
-  @media(max-width: 768px) { .project-card.featured { grid-column: span 1; } }
-  .project-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
-  .project-icon { font-size: 26px; }
-  .project-links { display: flex; gap: 10px; }
-  .project-link {
-    font-size: 12px; color: var(--text-muted); text-decoration: none;
-    border: 1px solid var(--border); border-radius: 6px; padding: 5px 10px;
-    transition: all 0.2s; font-family: 'JetBrains Mono', monospace;
-  }
-  .project-link:hover { color: var(--cyan); border-color: var(--border-glow); }
-  .project-name {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 18px; font-weight: 700; margin-bottom: 8px;
-  }
-  .project-desc { font-size: 14px; color: var(--text-muted); line-height: 1.7; flex: 1; }
-  .project-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 20px; }
-  .stack-tag {
-    font-size: 11px; padding: 3px 8px; border-radius: 4px;
-    background: rgba(255,255,255,0.04); color: var(--text-muted);
-    border: 1px solid var(--border); font-family: 'JetBrains Mono', monospace;
-  }
-  .badge-featured {
-    font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 4px;
-    background: linear-gradient(135deg, var(--violet), var(--cyan));
-    color: #fff; letter-spacing: 0.06em; text-transform: uppercase;
-    font-family: 'JetBrains Mono', monospace;
-  }
-
-  /* ── ABOUT ── */
-  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
-  @media(max-width: 768px) { .about-grid { grid-template-columns: 1fr; } }
-  .about-text p { color: var(--text-muted); line-height: 1.9; margin-bottom: 20px; }
-  .timeline { display: flex; flex-direction: column; gap: 0; }
-  .timeline-item {
-    display: flex; gap: 20px; padding-bottom: 28px;
-    position: relative;
-  }
-  .timeline-item:not(:last-child)::before {
-    content: ''; position: absolute;
-    left: 19px; top: 40px; bottom: 0; width: 1px;
-    background: var(--border);
-  }
-  .timeline-dot {
-    width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
-    display: flex; align-items: center; justify-content: center;
-    background: var(--card); border: 1px solid var(--border-glow);
-    font-size: 16px;
-  }
-  .timeline-content {}
-  .timeline-year {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px; color: var(--cyan); letter-spacing: 0.1em;
-  }
-  .timeline-title {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 15px; font-weight: 600; margin: 4px 0 4px;
-  }
-  .timeline-sub { font-size: 13px; color: var(--text-muted); }
-
-  /* ── CONTACT ── */
-  #contact { background: var(--bg2); }
-  .contact-inner {
-    max-width: 680px; margin: 0 auto; text-align: center;
-  }
-  .contact-inner .section-title { margin-bottom: 16px; }
-  .contact-sub { color: var(--text-muted); margin-bottom: 48px; font-size: 15px; }
-  .contact-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
-  .contact-link {
-    display: flex; align-items: center; gap: 10px;
-    padding: 14px 24px; border-radius: 10px;
-    background: var(--card); border: 1px solid var(--border);
-    color: var(--text); text-decoration: none; font-size: 14px; font-weight: 500;
-    transition: all 0.2s;
-  }
-  .contact-link:hover { border-color: var(--border-glow); color: var(--cyan); background: var(--card-hover); }
-  .contact-link .ci { font-size: 18px; }
-
-  /* ── FOOTER ── */
-  footer {
-    text-align: center; padding: 32px 48px;
-    border-top: 1px solid var(--border);
-    font-size: 13px; color: var(--text-muted);
-    font-family: 'JetBrains Mono', monospace;
-  }
-
-  /* ── SCROLL REVEAL ── */
-  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
-  .reveal.visible { opacity: 1; transform: none; }
-
-  @media(max-width: 768px) {
-    nav { padding: 0 20px; }
-    #hero, section { padding-left: 20px; padding-right: 20px; }
-    .nav-links a { display: none; }
-    .hero-stats { gap: 28px; }
-    .projects-grid { grid-template-columns: 1fr; }
-    .skills-grid { grid-template-columns: 1fr 1fr; }
-  }
-</style>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Ayham Ksouri is a full-stack engineering student building web products with AI integrations, real-time systems, and clean user experiences."/>
+  <meta property="og:title" content="Ayham Ksouri - Full-Stack Developer"/>
+  <meta property="og:description" content="Portfolio of full-stack, AI, and real-time web projects by Ayham Ksouri."/>
+  <meta property="og:type" content="website"/>
+  <title>Ayham Ksouri - Full-Stack Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="assets/css/styles.css"/>
 </head>
 <body>
+  <header class="site-header">
+    <a class="nav-logo" href="#hero" aria-label="Ayham Ksouri home">ayham.dev</a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="#projects" data-en="Work" data-fr="Projets">Work</a>
+      <a href="#skills" data-en="Stack" data-fr="Stack">Stack</a>
+      <a href="#about" data-en="About" data-fr="Profil">About</a>
+      <a href="#contact" data-en="Contact" data-fr="Contact">Contact</a>
+    </nav>
+    <div class="lang-toggle" aria-label="Language selector">
+      <button class="lang-btn active" type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button class="lang-btn" type="button" data-lang="fr" aria-pressed="false">FR</button>
+    </div>
+  </header>
 
-<!-- NAV -->
-<nav>
-  <div class="nav-logo">ayham.dev</div>
-  <div class="nav-links">
-    <a href="#skills" data-en="Skills" data-fr="Compétences">Skills</a>
-    <a href="#projects" data-en="Projects" data-fr="Projets">Projects</a>
-    <a href="#about" data-en="About" data-fr="À propos">About</a>
-    <a href="#contact" data-en="Contact" data-fr="Contact">Contact</a>
-  </div>
-  <div class="lang-toggle">
-    <button class="lang-btn active" onclick="setLang('en')">EN</button>
-    <button class="lang-btn" onclick="setLang('fr')">FR</button>
-  </div>
-</nav>
+  <main>
+    <section id="hero" class="hero-section">
+      <div class="hero-bg-grid" aria-hidden="true"></div>
+      <div class="hero-bg-glow glow-cyan" aria-hidden="true"></div>
+      <div class="hero-bg-glow glow-violet" aria-hidden="true"></div>
 
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-bg-glow glow-cyan"></div>
-  <div class="hero-bg-glow glow-violet"></div>
-  <div class="hero-eyebrow" data-en="AVAILABLE FOR OPPORTUNITIES" data-fr="DISPONIBLE POUR DES OPPORTUNITÉS">AVAILABLE FOR OPPORTUNITIES</div>
-  <h1 class="hero-title">
-    <span class="name-highlight">Ayham Ksouri</span><br/>
-    <span data-en="Full-Stack Developer" data-fr="Développeur Full-Stack">Full-Stack Developer</span>
-  </h1>
-  <p class="terminal-line" id="terminal-text"><span id="typed"></span><span class="cursor"></span></p>
-  <p class="hero-desc" data-en="I build complete web applications — from elegant frontends to robust backends. Based in Tunisia, focused on crafting products that are fast, scalable, and actually useful." data-fr="Je construis des applications web complètes — des interfaces élégantes aux backends robustes. Basé en Tunisie, je me concentre sur des produits rapides, évolutifs et vraiment utiles.">
-    I build complete web applications — from elegant frontends to robust backends. Based in Tunisia, focused on crafting products that are fast, scalable, and actually useful.
-  </p>
-  <div class="hero-ctas">
-    <a href="#projects" class="btn-primary" data-en="View My Work" data-fr="Voir mes projets">View My Work</a>
-    <a href="#contact" class="btn-ghost" data-en="Get In Touch" data-fr="Me contacter">Get In Touch</a>
-  </div>
-  <div class="hero-stats">
-    <div>
-      <div class="stat-num">16+</div>
-      <div class="stat-label" data-en="GitHub Repositories" data-fr="Dépôts GitHub">GitHub Repositories</div>
-    </div>
-    <div>
-      <div class="stat-num">6+</div>
-      <div class="stat-label" data-en="Technologies Mastered" data-fr="Technologies maîtrisées">Technologies Mastered</div>
-    </div>
-    <div>
-      <div class="stat-num">3+</div>
-      <div class="stat-label" data-en="Full-Stack Projects" data-fr="Projets Full-Stack">Full-Stack Projects</div>
-    </div>
-    <div>
-      <div class="stat-num">AI</div>
-      <div class="stat-label" data-en="Integration Experience" data-fr="Expérience en intégration IA">Integration Experience</div>
-    </div>
-  </div>
-</section>
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <div class="availability-pill">
+            <span class="status-dot"></span>
+            <span data-en="Available for freelance and hiring conversations" data-fr="Disponible pour freelance et opportunites d'embauche">Available for freelance and hiring conversations</span>
+          </div>
 
-<!-- SKILLS -->
-<section id="skills">
-  <div class="section-eyebrow" data-en="WHAT I WORK WITH" data-fr="MES OUTILS">WHAT I WORK WITH</div>
-  <h2 class="section-title reveal" data-en="My Tech <span>Stack</span>" data-fr="Mon <span>Stack</span> Technique">My Tech <span>Stack</span></h2>
-  <div class="skills-grid">
-    <div class="skill-card reveal">
-      <div class="skill-icon">⚛️</div>
-      <div class="skill-name" data-en="Frontend" data-fr="Frontend">Frontend</div>
-      <div class="skill-tags">
-        <span class="tag">React</span><span class="tag">Angular</span><span class="tag">TypeScript</span><span class="tag">SCSS</span>
-      </div>
-    </div>
-    <div class="skill-card reveal">
-      <div class="skill-icon">🖥️</div>
-      <div class="skill-name" data-en="Backend" data-fr="Backend">Backend</div>
-      <div class="skill-tags">
-        <span class="tag violet">Spring Boot</span><span class="tag violet">Laravel</span><span class="tag violet">Node.js</span>
-      </div>
-    </div>
-    <div class="skill-card reveal">
-      <div class="skill-icon">🤖</div>
-      <div class="skill-name" data-en="AI & Python" data-fr="IA & Python">AI & Python</div>
-      <div class="skill-tags">
-        <span class="tag">FastAPI</span><span class="tag">RAG</span><span class="tag">Python</span><span class="tag">LLMs</span>
-      </div>
-    </div>
-    <div class="skill-card reveal">
-      <div class="skill-icon">🗄️</div>
-      <div class="skill-name" data-en="Databases" data-fr="Bases de données">Databases</div>
-      <div class="skill-tags">
-        <span class="tag violet">PostgreSQL</span><span class="tag violet">MySQL</span>
-      </div>
-    </div>
-    <div class="skill-card reveal">
-      <div class="skill-icon">📱</div>
-      <div class="skill-name" data-en="Mobile" data-fr="Mobile">Mobile</div>
-      <div class="skill-tags">
-        <span class="tag">Flutter</span><span class="tag">Dart</span>
-      </div>
-    </div>
-    <div class="skill-card reveal">
-      <div class="skill-icon">🐳</div>
-      <div class="skill-name" data-en="DevOps & Tools" data-fr="DevOps & Outils">DevOps & Tools</div>
-      <div class="skill-tags">
-        <span class="tag violet">Docker</span><span class="tag violet">WebSockets</span><span class="tag violet">REST APIs</span>
-      </div>
-    </div>
-  </div>
-</section>
+          <p class="hero-eyebrow" data-en="FULL-STACK ENGINEERING STUDENT" data-fr="ETUDIANT INGENIEUR FULL-STACK">FULL-STACK ENGINEERING STUDENT</p>
+          <h1 class="hero-title">
+            <span data-en="I build complete web products with" data-fr="Je construis des produits web complets avec">I build complete web products with</span>
+            <span class="name-highlight" data-en="AI, real-time systems, and clean UX." data-fr="IA, temps reel et UX soignee.">AI, real-time systems, and clean UX.</span>
+          </h1>
+          <p class="terminal-line" id="terminal-text"><span id="typed"></span><span class="cursor"></span></p>
+          <p class="hero-desc" data-en="I'm Ayham Ksouri, a first-year engineering student in Tunisia building beyond coursework: Angular and Spring Boot platforms, React interfaces, FastAPI AI services, Dockerized systems, and mobile/web products." data-fr="Je suis Ayham Ksouri, etudiant ingenieur en premiere annee en Tunisie. Je construis au-dela des cours : plateformes Angular et Spring Boot, interfaces React, services IA FastAPI, systemes Dockerises et produits web/mobile.">
+            I'm Ayham Ksouri, a first-year engineering student in Tunisia building beyond coursework: Angular and Spring Boot platforms, React interfaces, FastAPI AI services, Dockerized systems, and mobile/web products.
+          </p>
 
-<!-- PROJECTS -->
-<section id="projects" style="background: var(--bg2);">
-  <div class="section-eyebrow" data-en="WHAT I'VE BUILT" data-fr="CE QUE J'AI CONSTRUIT">WHAT I'VE BUILT</div>
-  <h2 class="section-title reveal" data-en="Featured <span>Projects</span>" data-fr="Projets <span>Phares</span>">Featured <span>Projects</span></h2>
-  <div class="projects-grid">
+          <div class="hero-ctas">
+            <a href="#projects" class="btn-primary" data-en="View selected work" data-fr="Voir mes projets">View selected work</a>
+            <a href="#contact" class="btn-ghost" data-en="Start a conversation" data-fr="Demarrer une discussion">Start a conversation</a>
+          </div>
 
-    <!-- ProManager (featured) -->
-    <div class="project-card featured reveal">
-      <div class="project-header">
-        <div class="project-icon">🧠</div>
-        <div style="display:flex;gap:10px;align-items:center;">
-          <span class="badge-featured" data-en="CAPSTONE" data-fr="PROJET DE FIN D'ÉTUDES">CAPSTONE</span>
-          <a href="https://github.com/AyhamKsouri/project-manager" target="_blank" class="project-link">GitHub ↗</a>
+          <div class="proof-strip" aria-label="Technical proof points">
+            <span>AI integrations</span>
+            <span>WebSockets</span>
+            <span>Docker</span>
+            <span>Web + mobile</span>
+          </div>
+        </div>
+
+        <aside class="hero-panel reveal" aria-label="Portfolio snapshot">
+          <div class="panel-topline">
+            <span class="panel-dot"></span>
+            <span class="panel-dot"></span>
+            <span class="panel-dot"></span>
+          </div>
+          <div class="terminal-card">
+            <p class="terminal-label">currently_building.ts</p>
+            <pre><code>const focus = [
+  "full-stack products",
+  "AI-assisted workflows",
+  "real-time collaboration",
+  "clean, responsive UI"
+];</code></pre>
+          </div>
+          <div class="hero-metrics">
+            <div>
+              <strong>16+</strong>
+              <span data-en="GitHub repos" data-fr="Repos GitHub">GitHub repos</span>
+            </div>
+            <div>
+              <strong>6+</strong>
+              <span data-en="core technologies" data-fr="technologies cles">core technologies</span>
+            </div>
+            <div>
+              <strong>7</strong>
+              <span data-en="featured builds" data-fr="projets presentes">featured builds</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="projects" class="section-alt">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-eyebrow" data-en="SELECTED WORK" data-fr="PROJETS SELECTIONNES">SELECTED WORK</p>
+          <h2 class="section-title reveal" data-en="Projects that show <span>product thinking</span>, not just code." data-fr="Des projets qui montrent la <span>vision produit</span>, pas seulement le code.">Projects that show <span>product thinking</span>, not just code.</h2>
+        </div>
+
+        <div class="featured-projects">
+          <article class="project-card case-study reveal">
+            <div class="project-meta">
+              <span class="badge-featured" data-en="Flagship" data-fr="Projet phare">Flagship</span>
+              <a href="https://github.com/AyhamKsouri/project-manager" target="_blank" rel="noreferrer" class="project-link">GitHub -></a>
+            </div>
+            <div class="project-grid">
+              <div>
+                <p class="project-kicker">ProManager</p>
+                <h3 data-en="AI-powered project management platform for Scrum teams." data-fr="Plateforme de gestion de projets avec assistant IA pour equipes Scrum.">AI-powered project management platform for Scrum teams.</h3>
+                <p class="project-desc" data-en="A multi-service full-stack system combining Angular, Spring Boot, PostgreSQL, WebSockets, and a FastAPI AI assistant. The project demonstrates product architecture, real-time collaboration, and practical AI integration." data-fr="Un systeme full-stack multi-services combinant Angular, Spring Boot, PostgreSQL, WebSockets et un assistant IA FastAPI. Le projet demontre architecture produit, collaboration temps reel et integration IA pratique.">
+                  A multi-service full-stack system combining Angular, Spring Boot, PostgreSQL, WebSockets, and a FastAPI AI assistant. The project demonstrates product architecture, real-time collaboration, and practical AI integration.
+                </p>
+                <ul class="impact-list">
+                  <li data-en="Designed real-time collaboration flows with WebSocket updates." data-fr="Conception de flux collaboratifs temps reel avec WebSocket.">Designed real-time collaboration flows with WebSocket updates.</li>
+                  <li data-en="Separated frontend, backend, AI service, and database concerns." data-fr="Separation claire entre frontend, backend, service IA et base de donnees.">Separated frontend, backend, AI service, and database concerns.</li>
+                  <li data-en="Containerized the stack to make local setup repeatable." data-fr="Stack Dockerisee pour rendre l'installation locale reproductible.">Containerized the stack to make local setup repeatable.</li>
+                </ul>
+              </div>
+              <div class="architecture-card" aria-label="ProManager architecture">
+                <span>Angular UI</span>
+                <span>Spring Boot API</span>
+                <span>FastAPI AI</span>
+                <span>PostgreSQL</span>
+              </div>
+            </div>
+            <div class="project-stack">
+              <span class="stack-tag">Angular 17</span>
+              <span class="stack-tag">Spring Boot 3</span>
+              <span class="stack-tag">FastAPI</span>
+              <span class="stack-tag">PostgreSQL</span>
+              <span class="stack-tag">WebSocket</span>
+              <span class="stack-tag">Docker</span>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-meta">
+              <span class="project-kicker">LAMMA</span>
+              <a href="https://github.com/AyhamKsouri/Lamma-web" target="_blank" rel="noreferrer" class="project-link">GitHub -></a>
+            </div>
+            <h3 data-en="Event and invitation platform across web and mobile." data-fr="Plateforme d'evenements et invitations sur web et mobile.">Event and invitation platform across web and mobile.</h3>
+            <p class="project-desc" data-en="A product-oriented build covering event creation, attendee management, digital invitations, and a Flutter mobile experience." data-fr="Un projet oriente produit couvrant creation d'evenements, gestion des participants, invitations numeriques et experience mobile Flutter.">
+              A product-oriented build covering event creation, attendee management, digital invitations, and a Flutter mobile experience.
+            </p>
+            <ul class="impact-list compact">
+              <li data-en="Built for both browser and mobile user journeys." data-fr="Pense pour des parcours utilisateur web et mobile.">Built for both browser and mobile user journeys.</li>
+              <li data-en="Connects product flows with a practical full-stack foundation." data-fr="Relie les flux produit a une base full-stack pratique.">Connects product flows with a practical full-stack foundation.</li>
+            </ul>
+            <div class="project-stack">
+              <span class="stack-tag">React</span>
+              <span class="stack-tag">TypeScript</span>
+              <span class="stack-tag">Node.js</span>
+              <span class="stack-tag">Flutter</span>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-meta">
+              <span class="project-kicker" data-en="Smart Elevator" data-fr="Ascenseur intelligent">Smart Elevator</span>
+              <a href="https://github.com/AyhamKsouri/elevator" target="_blank" rel="noreferrer" class="project-link">GitHub -></a>
+            </div>
+            <h3 data-en="Real-time digital twin simulation." data-fr="Simulation de jumeau numerique en temps reel.">Real-time digital twin simulation.</h3>
+            <p class="project-desc" data-en="A React and FastAPI system using WebSockets to sync live state between an elevator model and its digital interface." data-fr="Un systeme React et FastAPI utilisant WebSockets pour synchroniser l'etat en direct entre un modele d'ascenseur et son interface numerique.">
+              A React and FastAPI system using WebSockets to sync live state between an elevator model and its digital interface.
+            </p>
+            <ul class="impact-list compact">
+              <li data-en="Demonstrates event-driven UI updates and backend state sync." data-fr="Demontre des mises a jour UI evenementielles et synchronisation backend.">Demonstrates event-driven UI updates and backend state sync.</li>
+              <li data-en="Shows ability to model systems, not only screens." data-fr="Montre la capacite a modeliser des systemes, pas seulement des ecrans.">Shows ability to model systems, not only screens.</li>
+            </ul>
+            <div class="project-stack">
+              <span class="stack-tag">React</span>
+              <span class="stack-tag">FastAPI</span>
+              <span class="stack-tag">WebSockets</span>
+              <span class="stack-tag">TypeScript</span>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-meta">
+              <span class="project-kicker">TBIB.ai</span>
+              <a href="https://github.com/AyhamKsouri/TBIB.ai" target="_blank" rel="noreferrer" class="project-link">GitHub -></a>
+            </div>
+            <h3 data-en="Medical center management with AI-assisted workflows." data-fr="Gestion de centre medical avec workflows assistes par IA.">Medical center management with AI-assisted workflows.</h3>
+            <p class="project-desc" data-en="A healthcare operations project built with Laravel and Python, focused on organizing medical workflows, patient data, and intelligent automation opportunities." data-fr="Un projet d'operations medicales construit avec Laravel et Python, centre sur l'organisation des workflows medicaux, donnees patients et opportunites d'automatisation intelligente.">
+              A healthcare operations project built with Laravel and Python, focused on organizing medical workflows, patient data, and intelligent automation opportunities.
+            </p>
+            <ul class="impact-list compact">
+              <li data-en="Shows backend CRUD, workflow modeling, and domain-specific product thinking." data-fr="Montre CRUD backend, modelisation de workflows et reflexion produit specifique au domaine.">Shows backend CRUD, workflow modeling, and domain-specific product thinking.</li>
+              <li data-en="Connects traditional management software with applied AI capabilities." data-fr="Relie logiciel de gestion classique et capacites IA appliquees.">Connects traditional management software with applied AI capabilities.</li>
+            </ul>
+            <div class="project-stack">
+              <span class="stack-tag">Laravel</span>
+              <span class="stack-tag">Python</span>
+              <span class="stack-tag">MySQL</span>
+              <span class="stack-tag">AI</span>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-meta">
+              <span class="project-kicker">RAG Enzyme</span>
+              <a href="https://github.com/AyhamKsouri/RAG-enzyme" target="_blank" rel="noreferrer" class="project-link">GitHub -></a>
+            </div>
+            <h3 data-en="Retrieval-Augmented Generation for focused answers." data-fr="Retrieval-Augmented Generation pour des reponses ciblees.">Retrieval-Augmented Generation for focused answers.</h3>
+            <p class="project-desc" data-en="A Python AI engineering experiment combining retrieval, domain context, and language model responses to answer specialized questions more accurately." data-fr="Une experience d'ingenierie IA en Python combinant retrieval, contexte metier et reponses LLM pour repondre plus precisement a des questions specialisees.">
+              A Python AI engineering experiment combining retrieval, domain context, and language model responses to answer specialized questions more accurately.
+            </p>
+            <ul class="impact-list compact">
+              <li data-en="Demonstrates practical RAG architecture beyond simple chatbot prompts." data-fr="Demontre une architecture RAG pratique au-dela des prompts chatbot simples.">Demonstrates practical RAG architecture beyond simple chatbot prompts.</li>
+              <li data-en="Shows curiosity in vector search, context grounding, and AI reliability." data-fr="Montre curiosite pour recherche vectorielle, ancrage du contexte et fiabilite IA.">Shows curiosity in vector search, context grounding, and AI reliability.</li>
+            </ul>
+            <div class="project-stack">
+              <span class="stack-tag">Python</span>
+              <span class="stack-tag">RAG</span>
+              <span class="stack-tag">LLMs</span>
+              <span class="stack-tag">Vector Search</span>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-meta">
+              <span class="project-kicker">Jena E-Commerce</span>
+              <a href="https://github.com/AyhamKsouri/jena-frontend" target="_blank" rel="noreferrer" class="project-link">GitHub -></a>
+            </div>
+            <h3 data-en="Full-stack commerce experience with Angular and Spring Boot." data-fr="Experience e-commerce full-stack avec Angular et Spring Boot.">Full-stack commerce experience with Angular and Spring Boot.</h3>
+            <p class="project-desc" data-en="An e-commerce build focused on product browsing, cart flows, order management, responsive UI, and a Java backend foundation." data-fr="Un projet e-commerce centre sur navigation produits, panier, gestion des commandes, UI responsive et base backend Java.">
+              An e-commerce build focused on product browsing, cart flows, order management, responsive UI, and a Java backend foundation.
+            </p>
+            <ul class="impact-list compact">
+              <li data-en="Highlights common business flows clients and employers recognize immediately." data-fr="Met en avant des flux business connus par les clients et recruteurs.">Highlights common business flows clients and employers recognize immediately.</li>
+              <li data-en="Connects frontend shopping interactions with backend product/order structure." data-fr="Relie interactions frontend d'achat et structure backend produits/commandes.">Connects frontend shopping interactions with backend product/order structure.</li>
+            </ul>
+            <div class="project-stack">
+              <span class="stack-tag">Angular</span>
+              <span class="stack-tag">Spring Boot</span>
+              <span class="stack-tag">Java</span>
+              <span class="stack-tag">SCSS</span>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-meta">
+              <span class="project-kicker">UniHelpIA</span>
+              <a href="https://github.com/AyhamKsouri/UniHelpIA" target="_blank" rel="noreferrer" class="project-link">GitHub -></a>
+            </div>
+            <h3 data-en="AI-powered assistant concept for university students." data-fr="Concept d'assistant IA pour etudiants universitaires.">AI-powered assistant concept for university students.</h3>
+            <p class="project-desc" data-en="A student-support platform exploring how AI can help learners find academic resources, answer course questions, and navigate university information." data-fr="Une plateforme d'assistance etudiante explorant comment l'IA aide a trouver des ressources academiques, repondre aux questions de cours et naviguer les informations universitaires.">
+              A student-support platform exploring how AI can help learners find academic resources, answer course questions, and navigate university information.
+            </p>
+            <ul class="impact-list compact">
+              <li data-en="Shows product empathy for a real audience you understand directly." data-fr="Montre empathie produit pour une audience que tu comprends directement.">Shows product empathy for a real audience you understand directly.</li>
+              <li data-en="Adds another AI product example beyond the flagship project." data-fr="Ajoute un autre exemple de produit IA au-dela du projet phare.">Adds another AI product example beyond the flagship project.</li>
+            </ul>
+            <div class="project-stack">
+              <span class="stack-tag">JavaScript</span>
+              <span class="stack-tag">AI</span>
+              <span class="stack-tag">Node.js</span>
+            </div>
+          </article>
         </div>
       </div>
-      <div class="project-name">ProManager</div>
-      <div class="project-desc" data-en="A full-stack project management platform with an AI chatbot assistant. Features real-time collaboration via WebSocket, Scrum methodology support, and a FastAPI-powered AI module — all containerized with Docker." data-fr="Une plateforme de gestion de projets full-stack avec un assistant chatbot IA. Collaboration en temps réel via WebSocket, support de la méthodologie Scrum, et module IA propulsé par FastAPI — le tout conteneurisé avec Docker.">
-        A full-stack project management platform with an AI chatbot assistant. Features real-time collaboration via WebSocket, Scrum methodology support, and a FastAPI-powered AI module — all containerized with Docker.
-      </div>
-      <div class="project-stack">
-        <span class="stack-tag">Angular 17</span>
-        <span class="stack-tag">Spring Boot 3</span>
-        <span class="stack-tag">FastAPI</span>
-        <span class="stack-tag">PostgreSQL</span>
-        <span class="stack-tag">WebSocket</span>
-        <span class="stack-tag">Docker</span>
-        <span class="stack-tag">AI Chatbot</span>
-      </div>
-    </div>
+    </section>
 
-    <!-- LAMMA -->
-    <div class="project-card reveal">
-      <div class="project-header">
-        <div class="project-icon">🎉</div>
-        <a href="https://github.com/AyhamKsouri/Lamma-web" target="_blank" class="project-link">GitHub ↗</a>
-      </div>
-      <div class="project-name">LAMMA</div>
-      <div class="project-desc" data-en="An event & invitation platform with a web frontend and a Flutter mobile app. Handles event creation, attendee management, and digital invitations — full-stack across web and mobile." data-fr="Une plateforme d'événements et d'invitations avec une interface web et une application mobile Flutter. Gestion d'événements, des participants et invitations numériques — full-stack web et mobile.">
-        An event & invitation platform with a web frontend and a Flutter mobile app. Handles event creation, attendee management, and digital invitations — full-stack across web and mobile.
-      </div>
-      <div class="project-stack">
-        <span class="stack-tag">React</span>
-        <span class="stack-tag">TypeScript</span>
-        <span class="stack-tag">Node.js</span>
-        <span class="stack-tag">Flutter</span>
-      </div>
-    </div>
+    <section id="skills">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-eyebrow" data-en="TECHNICAL RANGE" data-fr="COMPETENCES TECHNIQUES">TECHNICAL RANGE</p>
+          <h2 class="section-title reveal" data-en="A stack for shipping <span>complete products</span>." data-fr="Un stack pour livrer des <span>produits complets</span>.">A stack for shipping <span>complete products</span>.</h2>
+        </div>
 
-    <!-- TBIB.ai -->
-    <div class="project-card reveal">
-      <div class="project-header">
-        <div class="project-icon">🏥</div>
-        <a href="https://github.com/AyhamKsouri/TBIB.ai" target="_blank" class="project-link">GitHub ↗</a>
-      </div>
-      <div class="project-name">TBIB.ai</div>
-      <div class="project-desc" data-en="A Medical Center Management System integrating AI capabilities. Built with Laravel and Python, it streamlines patient management and medical workflows with intelligent automation." data-fr="Un système de gestion de centre médical intégrant l'IA. Construit avec Laravel et Python, il optimise la gestion des patients et les flux médicaux avec une automatisation intelligente.">
-        A Medical Center Management System integrating AI capabilities. Built with Laravel and Python, it streamlines patient management and medical workflows with intelligent automation.
-      </div>
-      <div class="project-stack">
-        <span class="stack-tag">Laravel</span>
-        <span class="stack-tag">Python</span>
-        <span class="stack-tag">MySQL</span>
-        <span class="stack-tag">AI</span>
-      </div>
-    </div>
-
-    <!-- Jena E-commerce -->
-    <div class="project-card reveal">
-      <div class="project-header">
-        <div class="project-icon">🛒</div>
-        <a href="https://github.com/AyhamKsouri/jena-frontend" target="_blank" class="project-link">GitHub ↗</a>
-      </div>
-      <div class="project-name">Jena E-Commerce</div>
-      <div class="project-desc" data-en="A full-stack e-commerce application with an Angular frontend and a Spring Boot backend. Features product browsing, cart, and order management with a clean, responsive UI." data-fr="Une application e-commerce full-stack avec un frontend Angular et un backend Spring Boot. Navigation produits, panier et gestion des commandes avec une interface responsive.">
-        A full-stack e-commerce application with an Angular frontend and a Spring Boot backend. Features product browsing, cart, and order management with a clean, responsive UI.
-      </div>
-      <div class="project-stack">
-        <span class="stack-tag">Angular</span>
-        <span class="stack-tag">Spring Boot</span>
-        <span class="stack-tag">Java</span>
-        <span class="stack-tag">SCSS</span>
-      </div>
-    </div>
-
-    <!-- Smart Elevator -->
-    <div class="project-card reveal">
-      <div class="project-header">
-        <div class="project-icon">🏗️</div>
-        <a href="https://github.com/AyhamKsouri/elevator" target="_blank" class="project-link">GitHub ↗</a>
-      </div>
-      <div class="project-name" data-en="Smart Elevator Digital Twin" data-fr="Jumeau Numérique Ascenseur">Smart Elevator Digital Twin</div>
-      <div class="project-desc" data-en="A real-time digital twin simulation of a smart elevator system. Built with React and FastAPI, using WebSockets for live state sync between the physical model and its virtual counterpart." data-fr="Une simulation de jumeau numérique d'un ascenseur intelligent en temps réel. Construit avec React et FastAPI, WebSockets pour la synchronisation d'état en direct.">
-        A real-time digital twin simulation of a smart elevator system. Built with React and FastAPI, using WebSockets for live state sync between the physical model and its virtual counterpart.
-      </div>
-      <div class="project-stack">
-        <span class="stack-tag">React</span>
-        <span class="stack-tag">FastAPI</span>
-        <span class="stack-tag">WebSockets</span>
-        <span class="stack-tag">TypeScript</span>
-      </div>
-    </div>
-
-    <!-- RAG Enzyme -->
-    <div class="project-card reveal">
-      <div class="project-header">
-        <div class="project-icon">🔬</div>
-        <a href="https://github.com/AyhamKsouri/RAG-enzyme" target="_blank" class="project-link">GitHub ↗</a>
-      </div>
-      <div class="project-name">RAG Enzyme</div>
-      <div class="project-desc" data-en="A Retrieval-Augmented Generation (RAG) system built in Python. Demonstrates applied AI engineering — combining vector search with LLMs to answer domain-specific questions accurately." data-fr="Un système RAG (Retrieval-Augmented Generation) construit en Python. Démontre l'ingénierie IA appliquée — combinant la recherche vectorielle et les LLMs pour des réponses précises.">
-        A Retrieval-Augmented Generation (RAG) system built in Python. Demonstrates applied AI engineering — combining vector search with LLMs to answer domain-specific questions accurately.
-      </div>
-      <div class="project-stack">
-        <span class="stack-tag">Python</span>
-        <span class="stack-tag">RAG</span>
-        <span class="stack-tag">LLMs</span>
-        <span class="stack-tag">Vector Search</span>
-      </div>
-    </div>
-
-    <!-- Diamonta -->
-    <div class="project-card reveal">
-      <div class="project-header">
-        <div class="project-icon">💎</div>
-        <a href="https://github.com/AyhamKsouri/diamonta-gemstone-showcase" target="_blank" class="project-link">GitHub ↗</a>
-      </div>
-      <div class="project-name">Diamonta</div>
-      <div class="project-desc" data-en="A gemstone showcase platform built with TypeScript. A visually rich product display application demonstrating frontend craftsmanship and attention to detail." data-fr="Une plateforme de présentation de pierres précieuses en TypeScript. Application d'affichage produit visuellement riche démontrant la maîtrise du frontend.">
-        A gemstone showcase platform built with TypeScript. A visually rich product display application demonstrating frontend craftsmanship and attention to detail.
-      </div>
-      <div class="project-stack">
-        <span class="stack-tag">TypeScript</span>
-        <span class="stack-tag">React</span>
-      </div>
-    </div>
-
-    <!-- UniHelpIA -->
-    <div class="project-card reveal">
-      <div class="project-header">
-        <div class="project-icon">🎓</div>
-        <a href="https://github.com/AyhamKsouri/UniHelpIA" target="_blank" class="project-link">GitHub ↗</a>
-      </div>
-      <div class="project-name">UniHelpIA</div>
-      <div class="project-desc" data-en="An AI-powered student assistant platform. Helps university students navigate academic resources and get answers to course-related questions using intelligent automation." data-fr="Une plateforme d'assistance étudiante alimentée par l'IA. Aide les étudiants à naviguer dans les ressources académiques grâce à l'automatisation intelligente.">
-        An AI-powered student assistant platform. Helps university students navigate academic resources and get answers to course-related questions using intelligent automation.
-      </div>
-      <div class="project-stack">
-        <span class="stack-tag">JavaScript</span>
-        <span class="stack-tag">AI</span>
-        <span class="stack-tag">Node.js</span>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section id="about">
-  <div class="section-eyebrow" data-en="WHO I AM" data-fr="QUI JE SUIS">WHO I AM</div>
-  <h2 class="section-title reveal" data-en="About <span>Me</span>" data-fr="À propos de <span>Moi</span>">About <span>Me</span></h2>
-  <div class="about-grid">
-    <div class="about-text reveal">
-      <p data-en="I'm a Full-Stack Web Developer based in Ezzahra, Tunisia, with a passion for building complete, production-ready applications. My work spans the full spectrum — from pixel-perfect React interfaces to well-architected Spring Boot APIs." data-fr="Je suis un développeur web full-stack basé à Ezzahra, Tunisie, passionné par la construction d'applications complètes et prêtes pour la production. Mon travail couvre tout le spectre — des interfaces React pixel-perfect aux APIs Spring Boot bien architecturées.">
-        I'm a Full-Stack Web Developer based in Ezzahra, Tunisia, with a passion for building complete, production-ready applications. My work spans the full spectrum — from pixel-perfect React interfaces to well-architected Spring Boot APIs.
-      </p>
-      <p data-en="What sets me apart is my genuine curiosity about AI integration. I don't just use AI tools — I build them into products. From RAG systems to chatbot modules, I treat AI as a functional layer that solves real user problems." data-fr="Ce qui me distingue, c'est ma curiosité sincère pour l'intégration de l'IA. Je ne me contente pas d'utiliser des outils IA — je les intègre dans des produits. Des systèmes RAG aux modules chatbot, je traite l'IA comme une couche fonctionnelle qui résout de vrais problèmes utilisateurs.">
-        What sets me apart is my genuine curiosity about AI integration. I don't just use AI tools — I build them into products. From RAG systems to chatbot modules, I treat AI as a functional layer that solves real user problems.
-      </p>
-      <p data-en="I'm currently targeting opportunities in the Tunis market, open to both full-time roles and freelance projects where I can bring both technical depth and collaborative energy." data-fr="Je cible actuellement des opportunités sur le marché tunisois, ouvert aux postes à temps plein et aux projets freelance où je peux apporter à la fois une profondeur technique et une énergie collaborative.">
-        I'm currently targeting opportunities in the Tunis market, open to both full-time roles and freelance projects where I can bring both technical depth and collaborative energy.
-      </p>
-      <div style="margin-top:28px;">
-        <a href="https://github.com/AyhamKsouri" target="_blank" class="btn-ghost" style="font-size:13px;" data-en="View GitHub Profile →" data-fr="Voir le profil GitHub →">View GitHub Profile →</a>
-      </div>
-    </div>
-    <div class="timeline reveal">
-      <div class="timeline-item">
-        <div class="timeline-dot">🎓</div>
-        <div class="timeline-content">
-          <div class="timeline-year">2024 — 2025</div>
-          <div class="timeline-title" data-en="Final-Year Engineering Project" data-fr="Projet de Fin d'Études">Final-Year Engineering Project</div>
-          <div class="timeline-sub" data-en="ProManager — AI-powered project management platform" data-fr="ProManager — Plateforme de gestion de projets IA">ProManager — AI-powered project management platform</div>
+        <div class="skills-grid">
+          <article class="skill-card reveal">
+            <span class="skill-number">01</span>
+            <h3 data-en="Frontend engineering" data-fr="Frontend engineering">Frontend engineering</h3>
+            <p data-en="Responsive interfaces, stateful product flows, reusable components, and polished interaction details." data-fr="Interfaces responsives, parcours produit, composants reutilisables et interactions soignees.">Responsive interfaces, stateful product flows, reusable components, and polished interaction details.</p>
+            <div class="skill-tags">
+              <span class="tag">React</span><span class="tag">Angular</span><span class="tag">TypeScript</span><span class="tag">SCSS</span>
+            </div>
+          </article>
+          <article class="skill-card reveal">
+            <span class="skill-number">02</span>
+            <h3 data-en="Backend systems" data-fr="Systemes backend">Backend systems</h3>
+            <p data-en="REST APIs, data models, service boundaries, authentication-ready architecture, and database-backed products." data-fr="APIs REST, modeles de donnees, separation des services, architecture prete pour auth et produits avec base de donnees.">REST APIs, data models, service boundaries, authentication-ready architecture, and database-backed products.</p>
+            <div class="skill-tags">
+              <span class="tag violet">Spring Boot</span><span class="tag violet">Laravel</span><span class="tag violet">Node.js</span><span class="tag violet">PostgreSQL</span>
+            </div>
+          </article>
+          <article class="skill-card reveal">
+            <span class="skill-number">03</span>
+            <h3 data-en="AI and real-time" data-fr="IA et temps reel">AI and real-time</h3>
+            <p data-en="FastAPI services, RAG experiments, chatbot features, WebSocket state sync, and product-focused AI workflows." data-fr="Services FastAPI, experiences RAG, chatbots, synchronisation WebSocket et workflows IA orientes produit.">FastAPI services, RAG experiments, chatbot features, WebSocket state sync, and product-focused AI workflows.</p>
+            <div class="skill-tags">
+              <span class="tag">FastAPI</span><span class="tag">Python</span><span class="tag">RAG</span><span class="tag">WebSockets</span><span class="tag">Docker</span>
+            </div>
+          </article>
         </div>
       </div>
-      <div class="timeline-item">
-        <div class="timeline-dot">🚀</div>
-        <div class="timeline-content">
-          <div class="timeline-year">2023 — 2024</div>
-          <div class="timeline-title" data-en="Full-Stack Projects" data-fr="Projets Full-Stack">Full-Stack Projects</div>
-          <div class="timeline-sub" data-en="LAMMA, TBIB.ai, Smart Elevator Digital Twin" data-fr="LAMMA, TBIB.ai, Jumeau Numérique Ascenseur">LAMMA, TBIB.ai, Smart Elevator Digital Twin</div>
+    </section>
+
+    <section id="about" class="section-alt">
+      <div class="container about-grid">
+        <div class="about-text reveal">
+          <p class="section-eyebrow" data-en="ABOUT" data-fr="PROFIL">ABOUT</p>
+          <h2 class="section-title" data-en="Early in the journey, already building beyond the syllabus." data-fr="Au debut du parcours, deja en train de construire au-dela du programme.">Early in the journey, already building beyond the syllabus.</h2>
+          <p data-en="I'm a first-year engineering student based in Ezzahra, Tunisia. My goal is simple: improve every day by building serious projects that force me to connect frontend craft, backend architecture, AI integrations, and real user workflows." data-fr="Je suis etudiant ingenieur en premiere annee a Ezzahra, Tunisie. Mon objectif est simple : progresser chaque jour en construisant des projets serieux qui relient frontend, backend, integrations IA et vrais parcours utilisateur.">
+            I'm a first-year engineering student based in Ezzahra, Tunisia. My goal is simple: improve every day by building serious projects that force me to connect frontend craft, backend architecture, AI integrations, and real user workflows.
+          </p>
+          <p data-en="For freelance clients, I bring product ownership and clear communication. For companies, I bring fast learning, practical engineering habits, and the discipline to keep improving." data-fr="Pour les clients freelance, j'apporte ownership produit et communication claire. Pour les entreprises, j'apporte apprentissage rapide, habitudes d'ingenierie pratiques et discipline pour progresser.">
+            For freelance clients, I bring product ownership and clear communication. For companies, I bring fast learning, practical engineering habits, and the discipline to keep improving.
+          </p>
+        </div>
+
+        <div class="learning-card reveal">
+          <h3 data-en="Currently sharpening" data-fr="En progression sur">Currently sharpening</h3>
+          <ul>
+            <li data-en="System design fundamentals" data-fr="Fondamentaux system design">System design fundamentals</li>
+            <li data-en="Testing and production reliability" data-fr="Tests et fiabilite production">Testing and production reliability</li>
+            <li data-en="Cloud deployment and CI/CD" data-fr="Deploiement cloud et CI/CD">Cloud deployment and CI/CD</li>
+            <li data-en="Advanced Spring Boot and Angular patterns" data-fr="Patterns avances Spring Boot et Angular">Advanced Spring Boot and Angular patterns</li>
+          </ul>
         </div>
       </div>
-      <div class="timeline-item">
-        <div class="timeline-dot">🤖</div>
-        <div class="timeline-content">
-          <div class="timeline-year">2023</div>
-          <div class="timeline-title" data-en="AI & ML Exploration" data-fr="Exploration IA & ML">AI & ML Exploration</div>
-          <div class="timeline-sub" data-en="RAG systems, chatbot tutor, AI integrations" data-fr="Systèmes RAG, chatbot tuteur, intégrations IA">RAG systems, chatbot tutor, AI integrations</div>
+    </section>
+
+    <section id="contact">
+      <div class="container contact-inner">
+        <p class="section-eyebrow" data-en="NEXT STEP" data-fr="PROCHAINE ETAPE">NEXT STEP</p>
+        <h2 class="section-title reveal" data-en="Have a role, project, or product idea? Let's talk." data-fr="Un poste, projet ou idee produit ? Parlons-en.">Have a role, project, or product idea? Let's talk.</h2>
+        <p class="contact-sub reveal" data-en="I'm open to freelance builds, internships, junior opportunities, and teams where I can keep growing through real engineering work." data-fr="Je suis ouvert aux projets freelance, stages, opportunites junior et equipes ou je peux continuer a progresser avec du vrai travail d'ingenierie.">
+          I'm open to freelance builds, internships, junior opportunities, and teams where I can keep growing through real engineering work.
+        </p>
+        <div class="contact-links reveal">
+          <a href="https://github.com/AyhamKsouri" target="_blank" rel="noreferrer" class="contact-link">GitHub</a>
+          <a href="https://linkedin.com/in/ayhamksouri" target="_blank" rel="noreferrer" class="contact-link">LinkedIn</a>
+          <a href="https://github.com/AyhamKsouri/project-manager" target="_blank" rel="noreferrer" class="contact-link" data-en="Review flagship project" data-fr="Voir le projet phare">Review flagship project</a>
         </div>
       </div>
-      <div class="timeline-item">
-        <div class="timeline-dot">⚡</div>
-        <div class="timeline-content">
-          <div class="timeline-year">2022</div>
-          <div class="timeline-title" data-en="Engineering Studies Begin" data-fr="Début des études d'ingénierie">Engineering Studies Begin</div>
-          <div class="timeline-sub" data-en="First projects: Angular, Spring Boot, Laravel" data-fr="Premiers projets : Angular, Spring Boot, Laravel">First projects: Angular, Spring Boot, Laravel</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+    </section>
+  </main>
 
-<!-- CONTACT -->
-<section id="contact">
-  <div class="contact-inner">
-    <div class="section-eyebrow" data-en="LET'S WORK TOGETHER" data-fr="TRAVAILLONS ENSEMBLE">LET'S WORK TOGETHER</div>
-    <h2 class="section-title reveal" data-en="Get In <span>Touch</span>" data-fr="Me <span>Contacter</span>">Get In <span>Touch</span></h2>
-    <p class="contact-sub reveal" data-en="I'm currently open to full-time positions and freelance opportunities in Tunis and remotely. Drop me a message — I respond fast." data-fr="Je suis actuellement disponible pour des postes à temps plein et des missions freelance à Tunis et à distance. Envoyez-moi un message — je réponds rapidement.">
-      I'm currently open to full-time positions and freelance opportunities in Tunis and remotely. Drop me a message — I respond fast.
-    </p>
-    <div class="contact-links reveal">
-      <a href="https://github.com/AyhamKsouri" target="_blank" class="contact-link">
-        <span class="ci">🐙</span> GitHub
-      </a>
-      <a href="mailto:ayham.ksouri@example.com" class="contact-link">
-        <span class="ci">✉️</span> Email
-      </a>
-      <a href="https://linkedin.com/in/ayhamksouri" target="_blank" class="contact-link">
-        <span class="ci">💼</span> LinkedIn
-      </a>
-    </div>
-  </div>
-</section>
+  <footer>
+    <span class="footer-brand">ayham.dev</span>
+    <span data-en="Built with focus in Ezzahra, Tunisia" data-fr="Construit avec attention a Ezzahra, Tunisie">Built with focus in Ezzahra, Tunisia</span>
+  </footer>
 
-<footer>
-  <span style="color:var(--cyan)">ayham.dev</span> &nbsp;·&nbsp; Built with precision &nbsp;·&nbsp; Ezzahra, Tunisia
-</footer>
-
-<script>
-// ── LANGUAGE TOGGLE ──
-let currentLang = 'en';
-function setLang(lang) {
-  currentLang = lang;
-  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-  document.querySelector(`.lang-btn:${lang === 'en' ? 'first' : 'last'}-child`).classList.add('active');
-  document.querySelectorAll('[data-en]').forEach(el => {
-    const val = el.getAttribute(`data-${lang}`);
-    if (val) el.innerHTML = val;
-  });
-  updateTerminal();
-}
-
-// ── TERMINAL TYPING ──
-const phrases = {
-  en: [
-    'React · Angular · Spring Boot',
-    'Building AI-powered products',
-    'Full-Stack · Tunisia 🇹🇳',
-    'Open to new opportunities'
-  ],
-  fr: [
-    'React · Angular · Spring Boot',
-    'Je construis des produits IA',
-    'Full-Stack · Tunisie 🇹🇳',
-    'Ouvert aux nouvelles opportunités'
-  ]
-};
-let phraseIdx = 0, charIdx = 0, deleting = false, timeout;
-function updateTerminal() { phraseIdx = 0; charIdx = 0; deleting = false; clearTimeout(timeout); typeLoop(); }
-function typeLoop() {
-  const list = phrases[currentLang];
-  const current = list[phraseIdx];
-  const typed = document.getElementById('typed');
-  if (!typed) return;
-  if (!deleting) {
-    typed.textContent = current.slice(0, ++charIdx);
-    if (charIdx === current.length) { deleting = true; timeout = setTimeout(typeLoop, 2000); return; }
-  } else {
-    typed.textContent = current.slice(0, --charIdx);
-    if (charIdx === 0) { deleting = false; phraseIdx = (phraseIdx + 1) % list.length; timeout = setTimeout(typeLoop, 300); return; }
-  }
-  timeout = setTimeout(typeLoop, deleting ? 40 : 70);
-}
-typeLoop();
-
-// ── SCROLL REVEAL ──
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold: 0.12 });
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-</script>
+  <script src="assets/js/app.js"></script>
 </body>
 </html>
